@@ -24,7 +24,7 @@ from routes.calendar_routes import calendar_bp
 def create_app() -> Flask:
     app = Flask(__name__, template_folder="templates", static_folder="static")
 
-    # Behind the login gateway (dashboard/gateway/gateway.py) the app lives under a path
+    # Behind the dashboard server (dashboard/appshell.py) the app lives under a path
     # prefix such as /bdays; X-Forwarded-Prefix makes url_for() include it.
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=0, x_proto=0, x_host=0, x_port=0, x_prefix=1)
 
